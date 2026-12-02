@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casita</title>
+<meta name="apple-mobile-web-app-title" content="Casita">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FBF6EF">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='42' y='12' width='7' height='13' rx='1.5' fill='%23E9A98A' stroke='%23B8502A' stroke-width='2.4'/%3E%3Cpath d='M15 30v22a4 4 0 0 0 4 4h26a4 4 0 0 0 4-4V30' fill='%23F6C7AE' stroke='%23B8502A' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M8 33 32 11l24 22' fill='none' stroke='%23B8502A' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='26' cy='38' r='2' fill='%234A2416'/%3E%3Ccircle cx='38' cy='38' r='2' fill='%234A2416'/%3E%3Cpath d='M29 42.5q3 2.6 6 0' fill='none' stroke='%234A2416' stroke-width='1.8' stroke-linecap='round'/%3E%3Cellipse cx='21.5' cy='42' rx='2.6' ry='1.6' fill='%23E57E5B' opacity='.7'/%3E%3Cellipse cx='42.5' cy='42' rx='2.6' ry='1.6' fill='%23E57E5B' opacity='.7'/%3E%3Crect x='28.5' y='47' width='7' height='9' rx='2' fill='%23E9A98A' stroke='%23B8502A' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="180x180" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF6EF;--surface:#FFFFFF;--soft:#F7E6DA;--soft-2:#EAD9CB;--line:#EBDCCF;--line-2:#F2E6DC;--chipbd:#EBD3C4;--dash:#D9B9A6;
+  --acc:#B8502A;--acc-d:#8F3A1C;--text:#3B2A20;--text-2:#7A5F50;--text-3:#806757;
+  --sage:#4E7457;--sage-d:#3E5E46;--sage-bg:#EDF3EE;--warn:#7A5200;--warn-bg:#FDF1D6;--err:#9E2B12;--err-bg:#FDEBE6;
+  --shade:rgba(59,42,32,.4);
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.4;-webkit-tap-highlight-color:transparent;padding-top:env(safe-area-inset-top,0px)}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.app{max-width:560px;margin:0 auto;padding:0 16px calc(100px + env(safe-area-inset-bottom,0px))}
+
+.top{padding:16px 0 4px;display:flex;align-items:center;gap:10px}
+.logo{width:48px;height:48px;flex:none;display:block}
+.top h1{margin:0;font-family:var(--serif);font-size:25px;font-weight:700;line-height:1.05}
+.top .grow{flex:1;min-width:0}
+.sync{margin:2px 0 0;font-size:13px;color:var(--text-2);display:flex;align-items:center;gap:6px}
+.sync i{width:7px;height:7px;border-radius:50%;background:#C9A33A;display:inline-block;flex:none}
+.sync.ok i{background:#4E9A68}
+.avs{display:flex}
+.av{width:30px;height:30px;border-radius:50%;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg);flex:none}
+.avs .av+.av{margin-left:-8px}
+.av.big{width:34px;height:34px;font-size:13px;border:0}
+
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:#F2E4D8;margin-top:12px}
+.seg button{height:36px;border-radius:10px;border:0;background:transparent;color:var(--text-2);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--acc-d)}
+.seg svg{width:16px;height:16px}
+.tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{min-height:36px;padding:0 13px;border-radius:18px;border:1.5px solid var(--chipbd);background:var(--surface);color:var(--acc-d);font-size:13.5px;font-weight:700;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:800}
+.sel{appearance:none;-webkit-appearance:none;min-height:36px;border-radius:18px;border:1.5px solid var(--chipbd);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238F3A1C'/%3E%3C/svg%3E") no-repeat right 12px center;padding:0 30px 0 13px;font:inherit;font-size:13.5px;font-weight:800;color:var(--acc-d)}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--text-2);font-weight:700;margin-top:10px}
+
+.grp{display:flex;justify-content:space-between;align-items:baseline;margin:18px 2px 8px}
+.grp h2{margin:0;font-family:var(--serif);font-size:18px;font-weight:600}
+.grp span{font-size:12.5px;color:var(--text-2);font-weight:700}
+.card{display:flex;gap:12px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;margin-top:10px}
+.grp+.card{margin-top:0}
+.card.desc{opacity:.6}
+.thumb{width:92px;height:108px;flex:none;border-radius:12px;background:var(--soft-2);object-fit:cover;display:grid;place-items:center;color:#8C6A57}
+.thumb svg{width:28px;height:28px}
+.cbody{flex:1;min-width:0}
+.ctop{display:flex;justify-content:space-between;gap:6px;align-items:flex-start}
+.ctop b{font-size:15px;overflow-wrap:anywhere}
+.est{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:10px;white-space:nowrap;flex:none}
+.price{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--acc-d);line-height:1.2}
+.price small{font-family:var(--sans);font-size:12px;color:var(--text-2);font-weight:700}
+.sm{font-size:12.5px;color:var(--text-2)}
+.part{font-size:12.5px;font-weight:700;color:var(--sage-d)}
+.over{font-size:12.5px;font-weight:800;color:var(--err)}
+.rates{font-size:12.5px;font-weight:800;display:flex;gap:10px;flex-wrap:wrap}
+.empty{color:var(--text-3);font-size:14px;margin:24px 4px;text-align:center}
+
+.fab{position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(82px + env(safe-area-inset-bottom,0px));height:52px;padding:0 20px;border-radius:26px;background:var(--acc);color:#fff;border:0;font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px;z-index:15;box-shadow:0 4px 14px rgba(143,58,28,.25)}
+.fab svg{width:18px;height:18px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr)}
+nav.tabs button{background:none;border:0;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:800;color:var(--text-3)}
+nav.tabs button[aria-current="page"]{color:var(--acc-d)}
+nav.tabs svg{width:23px;height:23px}
+
+#mapWrap{position:relative;margin:12px -16px 0;height:calc(100vh - 250px);height:calc(100dvh - 250px);min-height:360px}
+#map{position:absolute;inset:0;background:#EFE9DE}
+.mapnote{position:absolute;left:12px;right:12px;top:10px;z-index:500;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mapnote button{border:0;background:var(--soft);color:var(--acc-d);font-weight:800;border-radius:12px;min-height:34px;padding:0 12px}
+#mapCard{position:absolute;left:12px;right:12px;bottom:12px;z-index:500}
+#mapCard .card{margin:0;box-shadow:0 4px 14px rgba(59,42,32,.18)}
+.pin{background:none;border:0}
+.pin span{display:inline-block;transform:translate(-50%,-100%);padding:4px 9px;border-radius:13px;background:#fff;border:2px solid var(--acc);color:var(--acc-d);font:800 12.5px var(--sans);white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.pin span.on{background:var(--acc);color:#fff}
+.pin span.off{border-color:#A89A90;color:#6B5B52}
+
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:12px}
+.sec h2{margin:0 0 10px;font-size:15px;font-weight:800}
+.sec>p{margin:-4px 0 10px;font-size:14px;color:var(--text-2)}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:6px 0;border-top:1px solid var(--line-2)}
+.kv:first-of-type{border-top:0}
+.kv>span:first-child{color:var(--text-2)}
+.kv>span:last-child{font-weight:700;text-align:right;overflow-wrap:anywhere}
+.btn{min-height:46px;border-radius:14px;border:0;padding:0 18px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn svg{width:17px;height:17px}
+.btn-main{background:var(--acc);color:#fff}
+.btn-ghost{background:var(--soft);color:var(--acc-d)}
+.btn-line{background:transparent;border:1.5px dashed var(--dash);color:var(--acc-d)}
+.btn-wide{width:100%}
+.btn+.btn{margin-top:8px}
+.lbl{display:block;font-size:13px;color:var(--text-2);font-weight:800;margin:0 0 6px}
+.txt{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.txt:focus{outline:none;border-color:var(--acc)}
+textarea.txt{min-height:70px;resize:vertical;display:block}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2 .span{grid-column:span 2}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.splits{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:14px}
+.box{margin-top:12px;padding:12px;border-radius:14px;background:var(--sage-bg)}
+.tag{font-size:13px;font-weight:700;padding:4px 10px;border-radius:12px;background:var(--soft);color:var(--acc-d)}
+.note{margin-top:6px;padding:10px 12px;border-radius:12px;background:var(--warn-bg);font-size:14px}
+.stars{display:flex;gap:6px}
+.stars button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--chipbd);background:var(--surface);color:#D9B9A6;font-size:20px;line-height:1;padding:0}
+.stars button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.op{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line-2)}
+.op:first-of-type{border-top:0;padding-top:2px}
+.op .b{flex:1;min-width:0}
+.op .h{display:flex;justify-content:space-between;gap:8px}
+.op .st{font-weight:800;letter-spacing:-1px;white-space:nowrap}
+.movs{font-size:13.5px;color:#5E4637;display:flex;flex-direction:column;gap:6px}
+.movs small{color:var(--text-3)}
+
+.photos{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px 2px;scrollbar-width:none}
+.photos::-webkit-scrollbar{display:none}
+.ph{height:170px;flex:none;border-radius:16px;background:var(--soft-2);border:0;padding:0;overflow:hidden;position:relative}
+.ph img{height:100%;width:auto;min-width:120px;max-width:300px;object-fit:cover;display:block}
+.ph .src{position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:10px;background:rgba(255,255,255,.92);color:#5E4637}
+.ph.add{width:120px;border:1.5px dashed var(--dash);background:transparent;color:var(--acc-d);font-weight:800;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.ph.add svg{width:24px;height:24px}
+.ph.mini{height:96px}
+.ph.mini img{min-width:96px;max-width:140px}
+.ph.mini.add{width:96px}
+
+.panel{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-top:env(safe-area-inset-top,0px)}
+.panel .in{max-width:560px;margin:0 auto;padding:14px 16px calc(40px + env(safe-area-inset-bottom,0px))}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.iconbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--acc-d);padding:0;flex:none}
+.iconbtn svg{width:18px;height:18px}
+.pill{height:40px;padding:0 16px;border-radius:20px;background:var(--soft);color:var(--acc-d);border:0;font-weight:800;font-size:14px}
+.ttl{margin:0;font-family:var(--serif);font-size:28px;font-weight:700;line-height:1.1}
+.sub{margin:2px 0 0;font-size:15px;color:var(--text-2);font-weight:700}
+
+.overlay{position:fixed;inset:0;z-index:50;background:var(--shade);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.overlay.open{opacity:1;pointer-events:auto}
+.sheet{width:100%;max-width:560px;max-height:94vh;max-height:94dvh;background:var(--surface);border-radius:24px 24px 0 0;display:flex;flex-direction:column;transform:translateY(28px);transition:transform .25s ease-out}
+.overlay.open .sheet{transform:none}
+.sheet-head{display:flex;align-items:center;gap:10px;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+.sheet-head h2{flex:1;margin:0;font-family:var(--serif);font-size:22px;font-weight:600}
+.sheet-body{overflow-y:auto;padding:0 18px 18px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.sheet-foot{display:flex;gap:10px;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.sheet-foot .btn{flex:1}
+.field{padding:14px 0 12px}
+.field+.field{border-top:1px dashed var(--line)}
+.field h3{margin:0 0 9px;font-size:14.5px;font-weight:800}
+.field h3 small{font-weight:600;color:var(--text-3);font-size:12.5px;margin-left:4px}
+.hint{margin:6px 0 0;font-size:13px;color:var(--text-2)}
+.hint.ok{color:var(--sage-d);font-weight:700}
+.tot{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}
+
+details.cfg{border-top:1px solid var(--line-2)}
+details.cfg:first-of-type{border-top:0}
+details.cfg summary{list-style:none;display:flex;align-items:center;gap:10px;padding:11px 0;font-weight:800;font-size:14.5px;cursor:pointer}
+details.cfg summary::-webkit-details-marker{display:none}
+details.cfg summary .n{margin-left:auto;font-size:12.5px;color:var(--text-3);font-weight:700}
+details.cfg summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--acc-d);border-bottom:2px solid var(--acc-d);transform:rotate(45deg);margin:0 4px 4px 0}
+details.cfg[open] summary::after{transform:rotate(-135deg);margin:4px 4px 0 0}
+.cfg-in{padding:0 0 12px}
+.opt{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.opt .txt{flex:1;min-width:0;padding:7px 10px}
+.opt.off .txt{opacity:.55;text-decoration:line-through}
+.mini{min-width:40px;height:40px;border-radius:12px;border:1.5px solid var(--chipbd);background:var(--surface);color:var(--acc-d);font-weight:800;font-size:13px;padding:0 10px;flex:none}
+.mini.del{font-size:20px;line-height:1}
+.mini.add{background:var(--acc);border-color:var(--acc);color:#fff}
+.cfg-note{font-size:12.5px;color:var(--text-3);margin:2px 0 10px}
+.mem{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line-2)}
+.mem:first-of-type{border-top:0}
+.mem .b{flex:1;min-width:0}
+.mem .b div{font-size:13px;color:var(--text-2);overflow-wrap:anywhere}
+.badge{font-size:12px;font-weight:800;padding:2px 8px;border-radius:10px;background:var(--soft);color:var(--acc-d)}
+
+.screen{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;overflow-y:auto}
+.screen .box2{width:100%;max-width:360px;text-align:center}
+.screen .logo{width:96px;height:96px;margin:0 auto 8px}
+.screen h1{font-family:var(--serif);font-size:30px;font-weight:700;margin:0 0 4px}
+.screen p{color:var(--text-2);margin:0 0 18px}
+.screen .txt{margin-bottom:10px}
+.err{color:var(--err);font-size:13px;font-weight:800;margin:0 0 10px}
+.linkbtn{background:none;border:0;color:var(--acc-d);font-weight:700;font-size:14px;margin-top:14px;text-decoration:underline;padding:6px}
+
+#light{position:fixed;inset:0;z-index:70;background:rgba(20,12,8,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+#light img{max-width:100%;max-height:78vh;border-radius:10px}
+#light .row{display:flex;gap:10px}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);background:var(--text);color:var(--bg);padding:9px 16px;border-radius:20px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){.overlay,.sheet,.toast{transition:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="casita" viewBox="0 0 64 64">
+    <rect x="42" y="12" width="7" height="13" rx="1.5" fill="#E9A98A" stroke="#B8502A" stroke-width="2.4"/>
+    <path d="M15 30v22a4 4 0 0 0 4 4h26a4 4 0 0 0 4-4V30" fill="#F6C7AE" stroke="#B8502A" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M8 33 32 11l24 22" fill="none" stroke="#B8502A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="26" cy="38" r="2" fill="#4A2416"/><circle cx="38" cy="38" r="2" fill="#4A2416"/>
+    <path d="M29 42.5q3 2.6 6 0" fill="none" stroke="#4A2416" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="21.5" cy="42" rx="2.6" ry="1.6" fill="#E57E5B" opacity=".7"/><ellipse cx="42.5" cy="42" rx="2.6" ry="1.6" fill="#E57E5B" opacity=".7"/>
+    <rect x="28.5" y="47" width="7" height="9" rx="2" fill="#E9A98A" stroke="#B8502A" stroke-width="2"/>
+  </symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></symbol>
+</svg>
+
+<div class="app" id="app" hidden>
+  <header class="top">
+    <svg class="logo" aria-hidden="true"><use href="#casita"/></svg>
+    <div class="grow">
+      <h1>Casita</h1>
+      <p class="sync" id="sync"><i></i><span id="syncTxt">Conectando…</span></p>
+    </div>
+    <div class="avs" id="avs"></div>
+  </header>
+
+  <section id="v-deptos">
+    <div class="seg" role="group" aria-label="Forma de ver">
+      <button type="button" data-modo="lista" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Lista</button>
+      <button type="button" data-modo="mapa" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></g></svg>Mapa</button>
+    </div>
+    <div class="tools">
+      <div class="chips" id="agrupar">
+        <button type="button" class="chip" data-ag="barrio">Por barrio</button>
+        <button type="button" class="chip" data-ag="estado">Por estado</button>
+        <button type="button" class="chip" data-ag="no">Sin agrupar</button>
+      </div>
+      <select class="sel" id="orden" aria-label="Ordenar">
+        <option value="total">Más barato</option>
+        <option value="m2">Menor $/m²</option>
+        <option value="puntaje">Mejor puntuado</option>
+        <option value="nuevo">Más nuevo</option>
+      </select>
+    </div>
+    <div class="meta"><span id="topeTxt"></span><button type="button" class="linkbtn" id="toggleDesc" style="margin:0;padding:0"></button></div>
+    <div id="lista"></div>
+    <div id="mapWrap" hidden>
+      <div id="map"></div>
+      <div class="mapnote" id="mapNote" hidden><span id="mapNoteTxt"></span><button type="button" id="ubicarBtn">Ubicar</button></div>
+      <div id="mapCard" hidden></div>
+    </div>
+  </section>
+
+  <section id="v-ajustes" hidden>
+    <div class="sec">
+      <h2>Quiénes buscamos</h2>
+      <p>Cada uno entra con su mail y ve lo mismo, en vivo.</p>
+      <div id="miembros"></div>
+      <div class="opt" style="margin-top:10px"><input class="txt" type="email" id="nuevoMail" placeholder="Mail de la otra persona" inputmode="email" autocomplete="off"><button type="button" class="mini add" id="sumarBtn">Sumar</button></div>
+      <p class="hint">Después esa persona abre Casita, toca "Crear cuenta" y usa ese mismo mail.</p>
+    </div>
+    <div class="sec">
+      <h2>Cómo dividimos los gastos</h2>
+      <p>Cada uno paga una parte del total según lo que gana. "Tu parte" en cada depto sale de acá.</p>
+      <div class="chips" id="divModo" style="margin-bottom:12px">
+        <button type="button" class="chip" data-div="ingresos">Según ingresos</button>
+        <button type="button" class="chip" data-div="mitad">Partes iguales</button>
+      </div>
+      <div class="g2" id="ingresos"></div>
+      <div id="divBar" style="margin-top:12px"></div>
+    </div>
+    <div class="sec">
+      <h2>Qué buscamos</h2>
+      <label class="lbl" for="tope">Tope por mes, entre todos (alquiler + expensas)</label>
+      <input class="txt" id="tope" inputmode="numeric" placeholder="Sin tope">
+    </div>
+    <div class="sec">
+      <h2>Opciones de cada pregunta</h2>
+      <p>Cambiá nombres, sumá o sacá opciones. Si sacás una que ya usaron, deja de aparecer al cargar pero los deptos viejos la siguen mostrando.</p>
+      <div id="cfgEdit"></div>
+    </div>
+    <div class="sec">
+      <h2>Datos</h2>
+      <p id="totalTxt"></p>
+      <button type="button" class="btn btn-ghost btn-wide" id="impBtn">Importar desde Excel</button>
+      <input type="file" id="impFile" accept=".xlsx,.xls,.csv" hidden>
+      <button type="button" class="btn btn-ghost btn-wide" id="expBtn">Descargar en Excel</button>
+      <button type="button" class="btn btn-line btn-wide" id="logoutBtn">Cerrar sesión</button>
+      <p class="hint" id="acctMail"></p>
+    </div>
+    <div class="sec">
+      <h2>Tenerla como app</h2>
+      <p style="margin:0">Desde el navegador del celular usá Compartir y después Agregar a pantalla de inicio. Se abre con un toque y con la casita como ícono. En iPhone, la primera vez vas a tener que entrar de nuevo desde el ícono.</p>
+    </div>
+  </section>
+</div>
+
+<button type="button" class="fab" id="fab" hidden><svg aria-hidden="true"><use href="#i-plus"/></svg>Agregar depto</button>
+
+<nav class="tabs" id="tabs" aria-label="Secciones" hidden>
+  <div class="in">
+    <button data-view="deptos" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Deptos</button>
+    <button data-view="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></g></svg>Ajustes</button>
+  </div>
+</nav>
+
+<!-- Detalle de un depto -->
+<div class="panel" id="det" hidden role="dialog" aria-modal="true" aria-labelledby="detTitle"><div class="in" id="detIn"></div></div>
+<input type="file" id="fotoFile" accept="image/*" multiple hidden>
+
+<!-- Formulario -->
+<div class="overlay" id="formOv" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+    <div class="sheet-head"><h2 id="formTitle">Nuevo depto</h2><button type="button" class="iconbtn" id="formClose" aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="sheet-body" id="formBody"></div>
+    <div class="sheet-foot"><button type="button" class="btn btn-main" id="formSave">Guardar depto</button></div>
+  </div>
+</div>
+<input type="file" id="formFotoFile" accept="image/*" multiple hidden>
+
+<div id="light" hidden>
+  <img id="lightImg" alt="">
+  <div class="row"><button type="button" class="btn btn-ghost" id="lightClose">Cerrar</button><button type="button" class="btn btn-ghost" id="lightDel">Borrar foto</button></div>
+</div>
+
+<!-- Pantallas de entrada -->
+<div class="screen" id="scr">
+  <div class="box2" id="scrBoot"><svg class="logo" aria-hidden="true"><use href="#casita"/></svg><p id="bootTxt">Cargando…</p></div>
+  <form class="box2" id="scrLogin" novalidate hidden>
+    <svg class="logo" aria-hidden="true"><use href="#casita"/></svg>
+    <h1>Casita</h1>
+    <p id="lgSub">Entrá con tu mail para ver la búsqueda.</p>
+    <input class="txt" type="email" id="lgMail" placeholder="nombre@mail.com" autocomplete="username" inputmode="email">
+    <input class="txt" type="password" id="lgPass" placeholder="Contraseña" autocomplete="current-password">
+    <p class="err" id="lgErr" hidden></p>
+    <button class="btn btn-main btn-wide" id="lgBtn" type="submit">Entrar</button>
+    <button class="linkbtn" type="button" id="lgModo">Es mi primera vez: crear cuenta</button><br>
+    <button class="linkbtn" type="button" id="lgReset" style="margin-top:0">Olvidé mi contraseña</button>
+  </form>
+  <form class="box2" id="scrNombre" novalidate hidden>
+    <svg class="logo" aria-hidden="true"><use href="#casita"/></svg>
+    <h1>¡Hola!</h1>
+    <p>¿Cómo te llamás? Así los demás saben quién cargó o puntuó cada depto.</p>
+    <input class="txt" id="nmIn" placeholder="Tu nombre" maxlength="30" autocomplete="given-name">
+    <button class="btn btn-main btn-wide" type="submit">Listo</button>
+  </form>
+  <div class="box2" id="scrNoMiembro" hidden>
+    <svg class="logo" aria-hidden="true"><use href="#casita"/></svg>
+    <h1>Todavía no estás</h1>
+    <p id="nmTxt"></p>
+    <button class="btn btn-ghost btn-wide" type="button" id="nmSalir">Cerrar sesión</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase, ref, onValue, set, update, remove, push, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+/* ====== PEGÁ ACÁ LA CONFIGURACIÓN DE TU PROYECTO FIREBASE ====== */
+const firebaseConfig = {
+  apiKey: "AIzaSyBbdXxeJI4Xmra2ISfgYFuqwW7WKPzZfbk",
+  authDomain: "casita-794d0.firebaseapp.com",
+  databaseURL: "https://casita-794d0-default-rtdb.firebaseio.com",
+  projectId: "casita-794d0",
+  storageBucket: "casita-794d0.firebasestorage.app",
+  messagingSenderId: "630960220363",
+  appId: "1:630960220363:web:87b21786319bbe80c4534e"
+};
+/* =============================================================== */
+
+const ROOT = "casita";
+const LS = "casita_v1";
+const COLORS = ["#B8502A","#4E7457","#4F5FA0","#8A6418","#8A4A7A"];
+const EST_STYLE = {consultar:["#F7E6DA","#8F3A1C"], esperando:["#FDF1D6","#7A5200"], visita:["#E6EBF8","#34488A"], visitado:["#EDF3EE","#3E5E46"], descartado:["#EEE9E5","#6B5B52"]};
+const GROUPS = [
+  ["estados","Estados"],["req","Requisitos"],["paginas","Páginas"],["publica","Quién publica"],["canales","Le escribimos por"],["barrios","Barrios que nos interesan"]
+];
+const DEF = {
+  estados: [["consultar","Por consultar"],["esperando","Esperando respuesta"],["visita","Visita agendada"],["visitado","Visitado"],["descartado","Descartado"]],
+  req: [["c2","Contrato 2 años"],["ipc","Ajuste trimestral IPC"],["adel","Mes adelantado"],["dep","Mes de depósito"],["ing","Ingresos demostrables"],["gprop","Garantía propietaria"],["cauc","Seguro de caución"]],
+  paginas: [["zonaprop","Zonaprop"],["argenprop","Argenprop"],["otro","Otro"]],
+  publica: [["dueno","Dueño directo"],["inmo","Inmobiliaria"]],
+  canales: [["wpp","WhatsApp"],["mail","Mail"],["tel","Llamada"],["form","Formulario de la página"]],
+  barrios: [["b1","Barrio Norte"],["b2","Belgrano"],["b3","Villa Crespo"]]
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ek = mail => String(mail || "").trim().toLowerCase().replace(/\./g, ",");
+const num = v => { const n = Number(String(v ?? "").replace(/[^\d]/g, "")); return isFinite(n) ? n : 0; };
+const fmt = n => Math.round(n || 0).toLocaleString("es-AR");
+const money = n => "$" + fmt(n);
+const pct = x => (x * 100).toLocaleString("es-AR", {maximumFractionDigits:1}) + "%";
+const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const norm = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+const fecha = ts => { const d = new Date(ts); return d.getDate() + "/" + (d.getMonth() + 1); };
+
+/* ---------- Opciones editables ---------- */
+function defCfg(){
+  const c = {opt:{}, tope:0, division:"ingresos", ts:0};
+  GROUPS.forEach(([g]) => c.opt[g] = DEF[g].map(([id,l]) => ({id, l, off:false})));
+  return c;
+}
+function normCfg(c){
+  const d = defCfg();
+  if(!c || typeof c !== "object") return d;
+  GROUPS.forEach(([g]) => {
+    const a = c.opt && c.opt[g];
+    if(Array.isArray(a)) d.opt[g] = a.filter(o => o && o.id && typeof o.l === "string").map(o => ({id:String(o.id), l:o.l, off:!!o.off}));
+  });
+  d.tope = Number(c.tope) || 0;
+  d.division = c.division === "mitad" ? "mitad" : "ingresos";
+  d.ts = Number(c.ts) || 0;
+  return d;
+}
+const opts = g => C.opt[g] || [];
+const lab = (g, id) => { const o = opts(g).find(x => x.id === id); return o ? o.l : ""; };
+
+/* ---------- Estado ---------- */
+let fb = null, auth = null, db = null;
+let me = null;               // {uid, mail, key}
+let M = {}, C = defCfg(), D = {};
+let online = false, unsubs = [];
+let ui = {view:"deptos", modo:"lista", ag:"barrio", orden:"total", verDesc:false};
+try{ Object.assign(ui, JSON.parse(localStorage.getItem(LS + "_ui") || "{}")); }catch(e){}
+ui.view = "deptos";
+const saveUi = () => { try{ localStorage.setItem(LS + "_ui", JSON.stringify(ui)); }catch(e){} };
+const fotos = {};            // cache de fotos por depto
+let detId = null, F = null, fotoVista = null;
+
+const R = p => ref(db, `${ROOT}/${p}`);
+function toastFail(err){ console.error(err); toast("No se pudo guardar. Revisá la conexión."); }
+
+let toastT;
+function toast(msg){ const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2200); }
+
+/* ---------- Miembros y división ---------- */
+function members(){
+  return Object.entries(M).map(([key,m]) => ({key, ...m}))
+    .sort((a,b) => (b.creador ? 1 : 0) - (a.creador ? 1 : 0) || (a.ts||0) - (b.ts||0));
+}
+const mName = m => m ? (m.nombre || (m.mail || "").split("@")[0] || "?") : "?";
+const mIni = m => mName(m).charAt(0).toUpperCase();
+const mColor = m => (m && m.color) || COLORS[0];
+const avatar = (m, big) => `<span class="av${big ? " big" : ""}" style="background:${esc(mColor(m))}" title="${esc(mName(m))}">${esc(mIni(m))}</span>`;
+function shares(){
+  const ms = members(), r = {};
+  if(!ms.length) return r;
+  const sum = ms.reduce((s,m) => s + (Number(m.ingreso) || 0), 0);
+  ms.forEach(m => r[m.key] = C.division === "ingresos" && sum > 0 ? (Number(m.ingreso) || 0) / sum : 1 / ms.length);
+  return r;
+}
+
+/* ---------- Deptos ---------- */
+function normD(d){
+  d = Object.assign({barrio:"",dir:"",m2:0,alq:0,exp:0,link:"",pagina:"",publica:"",req:[],reqTxt:"",estado:"",canal:"",contacto:"",dijeron:"",proximo:"",nota:"",opin:{},movs:{},thumb:"",fotoLink:"",ts:0}, d || {});
+  if(!Array.isArray(d.req)) d.req = d.req && typeof d.req === "object" ? Object.values(d.req) : [];
+  if(!d.opin || typeof d.opin !== "object") d.opin = {};
+  if(!d.movs || typeof d.movs !== "object") d.movs = {};
+  ["m2","alq","exp"].forEach(k => d[k] = Number(d[k]) || 0);
+  return d;
+}
+const total = d => (d.alq || 0) + (d.exp || 0);
+const porM2 = d => d.m2 ? total(d) / d.m2 : 0;
+function avgStars(d){ const v = Object.values(d.opin).map(o => Number(o.st) || 0).filter(Boolean); return v.length ? v.reduce((a,b) => a + b, 0) / v.length : 0; }
+const estStyle = id => EST_STYLE[id] || ["#F7E6DA","#8F3A1C"];
+const estChip = d => { const [bg,fg] = estStyle(d.estado); const l = lab("estados", d.estado); return l ? `<span class="est" style="background:${bg};color:${fg}">${esc(l)}</span>` : ""; };
+const imgOf = d => d.thumb || d.fotoLink || "";
+const stars = n => "★".repeat(n) + "☆".repeat(5 - n);
+function firstEstado(){ const o = opts("estados").find(x => !x.off); return o ? o.id : ""; }
+
+function cardHTML(id, d){
+  const sh = shares()[me.key] || 0, t = total(d), img = imgOf(d);
+  const rates = members().filter(m => d.opin[m.key] && d.opin[m.key].st).map(m => `<span style="color:${esc(mColor(m))}">${esc(mIni(m))} ${"★".repeat(d.opin[m.key].st)}</span>`).join("");
+  const sub = [d.m2 ? d.m2 + " m²" : "", d.m2 && t ? money(porM2(d)) + "/m²" : "", lab("publica", d.publica)].filter(Boolean).join(" · ");
+  return `<button type="button" class="card${d.estado === "descartado" ? " desc" : ""}" data-open="${esc(id)}">
+    ${img ? `<img class="thumb" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">` : `<span class="thumb"><svg aria-hidden="true"><use href="#i-photo"/></svg></span>`}
+    <span class="cbody">
+      <span class="ctop"><b>${esc(d.dir || d.barrio || "Sin dirección")}</b>${estChip(d)}</span>
+      <span class="price" style="display:block">${t ? money(t) : "Sin precio"}<small> /mes</small></span>
+      ${sub ? `<span class="sm" style="display:block">${esc(sub)}</span>` : ""}
+      ${t ? `<span class="part" style="display:block">Tu parte: ${money(t * sh)} (${pct(sh)})</span>` : ""}
+      ${C.tope && t > C.tope ? `<span class="over" style="display:block">Se pasa ${money(t - C.tope)} del tope</span>` : ""}
+      ${rates ? `<span class="rates">${rates}</span>` : ""}
+    </span>
+  </button>`;
+}
+
+function visibles(){
+  let list = Object.entries(D);
+  if(!ui.verDesc) list = list.filter(([,d]) => d.estado !== "descartado");
+  const key = {
+    total: ([,d]) => total(d) || Infinity,
+    m2: ([,d]) => porM2(d) || Infinity,
+    puntaje: ([,d]) => -avgStars(d),
+    nuevo: ([,d]) => -(d.ts || 0)
+  }[ui.orden] || (([,d]) => total(d));
+  return list.sort((a,b) => key(a) - key(b));
+}
+
+function renderLista(){
+  const list = visibles();
+  const nDesc = Object.values(D).filter(d => d.estado === "descartado").length;
+  $("topeTxt").textContent = C.tope ? "Tope: " + money(C.tope) + " por mes" : plural(Object.keys(D).length, "depto", "deptos");
+  $("toggleDesc").textContent = nDesc ? (ui.verDesc ? "Ocultar descartados" : `Ver descartados (${nDesc})`) : "";
+  $("toggleDesc").hidden = !nDesc;
+  document.querySelectorAll("#agrupar [data-ag]").forEach(b => b.setAttribute("aria-pressed", b.dataset.ag === ui.ag));
+  $("orden").value = ui.orden;
+  if(!Object.keys(D).length){
+    $("lista").innerHTML = `<p class="empty">Todavía no hay deptos. Tocá <b>Agregar depto</b> o importá el Excel desde Ajustes.</p>`;
+    return;
+  }
+  if(!list.length){ $("lista").innerHTML = `<p class="empty">Todos los deptos están descartados.</p>`; return; }
+  if(ui.ag === "no"){ $("lista").innerHTML = list.map(([id,d]) => cardHTML(id,d)).join(""); return; }
+  const groups = new Map();
+  if(ui.ag === "estado") opts("estados").forEach(o => groups.set(o.l, []));
+  list.forEach(e => {
+    const k = ui.ag === "estado" ? (lab("estados", e[1].estado) || "Sin estado") : (e[1].barrio.trim() || "Sin barrio");
+    if(!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(e);
+  });
+  let h = "";
+  [...groups.entries()].filter(([,a]) => a.length)
+    .sort((a,b) => ui.ag === "barrio" ? a[0].localeCompare(b[0], "es") : 0)
+    .forEach(([k,a]) => {
+      const ts = a.map(([,d]) => total(d)).filter(Boolean);
+      const rango = ts.length ? (Math.min(...ts) === Math.max(...ts) ? money(ts[0]) : money(Math.min(...ts)) + " a " + money(Math.max(...ts))) : "";
+      h += `<div class="grp"><h2>${esc(k)}</h2><span>${plural(a.length,"depto","deptos")}${rango ? " · " + rango : ""}</span></div>` + a.map(([id,d]) => cardHTML(id,d)).join("");
+    });
+  $("lista").innerHTML = h;
+}
+
+function renderHeader(){
+  $("avs").innerHTML = members().map(m => avatar(m)).join("");
+  const names = members().map(m => m.key === me.key ? "Vos" : mName(m));
+  setSync(names);
+}
+function setSync(names){
+  const el = $("sync"), t = $("syncTxt");
+  el.classList.toggle("ok", online);
+  t.textContent = online ? "En vivo" + (names && names.length > 1 ? " · " + names.join(", ").replace(/, ([^,]*)$/, " y $1") : "") : "Sin conexión, se sube al volver";
+}
+
+/* ---------- Ajustes ---------- */
+function renderAjustes(){
+  const ms = members(), mine = M[me.key] || {};
+  const box = $("miembros");
+  if(!box.contains(document.activeElement)){
+    box.innerHTML = ms.map(m => `<div class="mem">${avatar(m, true)}
+      <div class="b">${m.key === me.key ? `<input class="txt" data-nombre value="${esc(m.nombre || "")}" placeholder="Tu nombre" maxlength="30" style="padding:6px 10px" aria-label="Tu nombre">` : `<b>${esc(mName(m))}</b>`}
+        <div>${esc(m.mail || "")}${m.key !== me.key && !m.nombre ? " · todavía no entró" : ""}</div></div>
+      ${m.creador ? `<span class="badge">Creó la búsqueda</span>` : (mine.creador && m.key !== me.key ? `<button type="button" class="mini del" data-sacar="${esc(m.key)}" aria-label="Sacar a ${esc(mName(m))}">×</button>` : "")}
+    </div>`).join("");
+  }
+  document.querySelectorAll("#divModo [data-div]").forEach(b => b.setAttribute("aria-pressed", b.dataset.div === C.division));
+  const ing = $("ingresos");
+  ing.hidden = C.division !== "ingresos";
+  if(!ing.contains(document.activeElement)){
+    ing.innerHTML = ms.map(m => `<div><label class="lbl" for="ing_${esc(m.key)}" style="color:${esc(mColor(m))}">${m.key === me.key ? "Vos ganás $" : esc(mName(m)) + " gana $"}</label>
+      <input class="txt" id="ing_${esc(m.key)}" data-ing="${esc(m.key)}" inputmode="numeric" value="${m.ingreso ? fmt(m.ingreso) : ""}" placeholder="0"></div>`).join("");
+  }
+  const sh = shares();
+  $("divBar").innerHTML = ms.length ? `<div class="bar">${ms.map(m => `<div style="width:${(sh[m.key]||0)*100}%;background:${esc(mColor(m))}"></div>`).join("")}</div>
+    <div class="splits">${ms.map(m => `<b style="color:${esc(mColor(m))}">${m.key === me.key ? "Vos" : esc(mName(m))} ${pct(sh[m.key]||0)}</b>`).join("")}</div>` : "";
+  if(document.activeElement !== $("tope")) $("tope").value = C.tope ? fmt(C.tope) : "";
+  const n = Object.keys(D).length;
+  $("totalTxt").textContent = n ? `Tienen ${plural(n,"depto cargado","deptos cargados")}.` : "Todavía no hay deptos cargados.";
+  $("acctMail").textContent = "Entraste como " + me.mail;
+  renderCfg();
+}
+
+const openGroups = new Set();
+function renderCfg(){
+  const box = $("cfgEdit"), a = document.activeElement;
+  if(box.contains(a) && a.tagName === "INPUT") return;
+  box.innerHTML = GROUPS.map(([g,t]) => {
+    const list = opts(g), vis = list.filter(o => !o.off).length, ocultas = list.length - vis;
+    return `<details class="cfg" data-g="${g}"${openGroups.has(g) ? " open" : ""}>
+      <summary><span>${t}</span><span class="n">${plural(vis,"opción","opciones")}</span></summary>
+      <div class="cfg-in">
+        ${list.map(o => `<div class="opt${o.off ? " off" : ""}">
+          <input class="txt" data-g="${g}" data-id="${esc(o.id)}" value="${esc(o.l)}" maxlength="40" aria-label="Nombre de la opción" ${o.off ? "disabled" : ""}>
+          ${o.off ? `<button type="button" class="mini" data-act="show" data-g="${g}" data-id="${esc(o.id)}">Mostrar</button>` : `<button type="button" class="mini del" data-act="del" data-g="${g}" data-id="${esc(o.id)}" aria-label="Sacar ${esc(o.l)}">×</button>`}
+        </div>`).join("")}
+        ${ocultas ? '<p class="cfg-note">Las tachadas están ocultas porque ya se usaron. Tocá Mostrar para volver a usarlas.</p>' : ""}
+        <div class="opt"><input class="txt" data-new="${g}" placeholder="Nueva opción" maxlength="40" enterkeyhint="done"><button type="button" class="mini add" data-act="add" data-g="${g}">Agregar</button></div>
+      </div></details>`;
+  }).join("");
+}
+function isUsed(g, id){
+  return Object.values(D).some(d => g === "req" ? d.req.includes(id) : g === "estados" ? d.estado === id : g === "paginas" ? d.pagina === id : g === "publica" ? d.publica === id : g === "canales" ? d.canal === id : false);
+}
+function saveCfg(){
+  C.ts = Date.now();
+  set(R("config"), {json: JSON.stringify(C), ts: C.ts}).catch(toastFail);
+  cacheLocal(); renderAll();
+}
+function addOpt(g){
+  const inp = document.querySelector(`#cfgEdit [data-new="${g}"]`), l = inp.value.trim();
+  if(!l){ inp.focus(); return; }
+  const list = opts(g), ya = list.find(o => o.l.toLowerCase() === l.toLowerCase());
+  if(ya){ if(ya.off){ ya.off = false; inp.value = ""; saveCfg(); toast("Volvió a aparecer"); } else toast("Esa opción ya existe"); return; }
+  list.push({id: "o" + Date.now().toString(36), l, off:false});
+  inp.blur(); saveCfg(); toast("Opción agregada");
+}
+
+/* ---------- Render general ---------- */
+function renderAll(){
+  if(!me) return;
+  renderHeader();
+  renderLista();
+  if(ui.modo === "mapa" && mapa) drawMap();
+  renderAjustes();
+  if(detId) renderDet();
+}
+function setView(v){
+  ui.view = v;
+  $("v-deptos").hidden = v !== "deptos";
+  $("v-ajustes").hidden = v !== "ajustes";
+  $("fab").hidden = v !== "deptos";
+  document.querySelectorAll("nav.tabs button").forEach(b => b.dataset.view === v ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
+  window.scrollTo(0,0);
+  if(v === "deptos" && ui.modo === "mapa") showMap();
+}
+function setModo(m){
+  ui.modo = m; saveUi();
+  document.querySelectorAll(".seg [data-modo]").forEach(b => b.setAttribute("aria-pressed", b.dataset.modo === m));
+  $("lista").hidden = m !== "lista";
+  $("mapWrap").hidden = m !== "mapa";
+  $("agrupar").hidden = m === "mapa";
+  $("orden").hidden = m === "mapa";
+  if(m === "mapa") showMap();
+}
+
+/* ---------- Detalle ---------- */
+function mov(id, txt){
+  const k = push(R("deptos/" + id + "/movs")).key;
+  return update(R("deptos/" + id + "/movs/" + k), {txt, quien: me.key, ts: Date.now()});
+}
+function openDet(id){
+  detId = id; renderDet();
+  $("det").hidden = false; $("det").scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  loadFotos(id);
+}
+function closeDet(){ detId = null; $("det").hidden = true; document.body.style.overflow = ""; }
+async function loadFotos(id){
+  try{ const s = await get(R("fotos/" + id)); fotos[id] = s.val() || {}; if(detId === id) renderDet(); }catch(e){ console.error(e); }
+}
+function renderDet(){
+  const d = D[detId];
+  if(!d){ closeDet(); return; }
+  const a = document.activeElement;
+  if($("det").contains(a) && (a.tagName === "TEXTAREA" || a.tagName === "INPUT")) return;
+  const t = total(d), sh = shares(), ms = members();
+  const fs = Object.entries(fotos[detId] || {});
+  let ph = "";
+  if(d.fotoLink) ph += `<button type="button" class="ph" data-ver="link"><img src="${esc(d.fotoLink)}" alt="Foto del aviso" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span class="src">Del aviso</span></button>`;
+  ph += fs.map(([k,src]) => `<button type="button" class="ph" data-ver="${esc(k)}"><img src="${esc(src)}" alt="Foto"></button>`).join("");
+  ph += `<button type="button" class="ph add" id="addFoto"><svg aria-hidden="true"><use href="#i-plus"/></svg>Agregar foto<br>o captura</button>`;
+
+  const reqs = d.req.map(id => lab("req", id)).filter(Boolean);
+  const entrar = (d.req.includes("adel") ? t : 0) + (d.req.includes("dep") ? d.alq : 0);
+  const myOp = d.opin[me.key] || {};
+  const movs = Object.values(d.movs).sort((a,b) => (b.ts||0) - (a.ts||0)).slice(0, 12);
+  const pag = lab("paginas", d.pagina);
+
+  $("detIn").innerHTML = `
+  <div class="phead">
+    <button type="button" class="iconbtn" data-act="cerrar" aria-label="Volver a la lista"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+    <button type="button" class="pill" data-act="editar">Editar</button>
+  </div>
+  <div class="photos">${ph}</div>
+  <div style="margin-top:12px">
+    <h2 class="ttl" id="detTitle">${esc(d.barrio || "Sin barrio")}</h2>
+    <p class="sub">${esc([d.dir, d.m2 ? d.m2 + " m²" : ""].filter(Boolean).join(" · "))}</p>
+  </div>
+  <div class="chips" style="margin-top:12px">${opts("estados").filter(o => !o.off || o.id === d.estado).map(o => {
+    const on = o.id === d.estado, [bg,fg] = estStyle(o.id);
+    return `<button type="button" class="chip" data-estado="${esc(o.id)}" aria-pressed="false" style="${on ? `background:${bg};border-color:${fg};color:${fg};font-weight:800` : ""}">${esc(o.l)}</button>`;
+  }).join("")}</div>
+  ${d.link ? `<a class="btn btn-main btn-wide" style="margin-top:12px" href="${esc(d.link)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-out"/></svg>Ver aviso${pag && pag !== "Otro" ? " en " + esc(pag) : ""}</a>` : ""}
+
+  <section class="sec">
+    <h2>Cuánto sale</h2>
+    <div class="kv"><span>Alquiler</span><span>${money(d.alq)}</span></div>
+    <div class="kv"><span>Expensas</span><span>${money(d.exp)}</span></div>
+    <div class="kv" style="align-items:baseline"><span style="color:var(--text);font-weight:800">Total por mes</span><span style="font-family:var(--serif);font-size:24px;font-weight:600;color:var(--acc-d)">${money(t)}</span></div>
+    <div class="sm">${[d.m2 && t ? money(porM2(d)) + " por m²" : "", C.tope ? (t > C.tope ? `<b style="color:var(--err)">se pasa ${money(t - C.tope)} del tope</b>` : "dentro del tope de " + money(C.tope)) : ""].filter(Boolean).join(" · ")}</div>
+    ${t && ms.length > 1 ? `<div class="box">
+      <div style="font-size:13px;font-weight:800;color:var(--sage-d);margin-bottom:8px">Cómo lo dividimos (${C.division === "ingresos" ? "según ingresos" : "partes iguales"})</div>
+      <div class="bar">${ms.map(m => `<div style="width:${(sh[m.key]||0)*100}%;background:${esc(mColor(m))}"></div>`).join("")}</div>
+      <div class="splits">${ms.map(m => `<span><b style="color:${esc(mColor(m))}">${m.key === me.key ? "Tu parte" : esc(mName(m))}</b> ${pct(sh[m.key]||0)} · <b>${money(t * (sh[m.key]||0))}</b></span>`).join("")}</div>
+    </div>` : ""}
+    ${entrar ? `<div class="sm" style="margin-top:10px">Para entrar (${[d.req.includes("adel") ? "mes adelantado" : "", d.req.includes("dep") ? "depósito" : ""].filter(Boolean).join(" + ")}) ≈ <b style="color:var(--text)">${money(entrar)}</b></div>` : ""}
+  </section>
+
+  ${reqs.length || d.reqTxt ? `<section class="sec"><h2>Requisitos</h2>
+    ${reqs.length ? `<div class="chips">${reqs.map(r => `<span class="tag">${esc(r)}</span>`).join("")}</div>` : ""}
+    ${d.reqTxt ? `<p style="margin:${reqs.length ? "10px" : "0"} 0 0;font-size:14px;white-space:pre-line">${esc(d.reqTxt)}</p>` : ""}</section>` : ""}
+
+  <section class="sec"><h2>Contacto</h2>
+    <div class="kv"><span>Publica</span><span>${esc(lab("publica", d.publica) || "—")}</span></div>
+    <div class="kv"><span>Le escribimos por</span><span>${esc([lab("canales", d.canal), d.contacto].filter(Boolean).join(" · ") || "—")}</span></div>
+    <div class="kv" style="display:block"><span style="display:block">Qué nos dijeron</span><span style="display:block;text-align:left;font-weight:600;white-space:pre-line">${esc(d.dijeron || "—")}</span></div>
+    ${d.proximo ? `<div class="note"><b style="color:var(--warn)">Próximo paso:</b> ${esc(d.proximo)}</div>` : ""}
+    ${d.nota ? `<p style="margin:10px 0 0;font-size:14px;white-space:pre-line">${esc(d.nota)}</p>` : ""}
+  </section>
+
+  <section class="sec"><h2>Qué opinamos</h2>
+    ${ms.map(m => {
+      const o = d.opin[m.key] || {}, mine = m.key === me.key;
+      return `<div class="op">${avatar(m, true)}<div class="b">
+        <div class="h"><b>${mine ? "Vos" : esc(mName(m))}</b>${!mine ? `<span class="st" style="color:${esc(mColor(m))}">${o.st ? stars(o.st) : ""}</span>` : ""}</div>
+        ${mine ? `<div class="stars" style="margin:6px 0 8px">${[1,2,3,4,5].map(n => `<button type="button" class="${myOp.st >= n ? "on" : ""}" data-st="${n}" aria-label="${n} ${n===1?"estrella":"estrellas"}">★</button>`).join("")}</div>
+          <textarea class="txt" id="miCom" placeholder="Qué te gustó, qué no…" style="min-height:56px">${esc(myOp.com || "")}</textarea>`
+        : `<div style="font-size:14px;color:${o.com ? "#5E4637" : "var(--text-3)"}">${esc(o.com || "Sin comentario todavía.")}</div>`}
+      </div></div>`;
+    }).join("")}
+  </section>
+
+  ${d.lat ? `<p class="sm" style="margin:12px 2px 0">${d.geoAprox ? "En el mapa aparece en el centro del barrio: no encontramos la dirección exacta. Podés moverlo desde el mapa." : "Ubicado en el mapa."}</p>` : ""}
+
+  ${movs.length ? `<section class="sec"><h2>Movimientos</h2><div class="movs">${movs.map(x => `<div><b>${x.quien === me.key ? "Vos" : esc(mName(M[x.quien]))}</b> ${esc(x.txt)} <small>· ${fecha(x.ts)}</small></div>`).join("")}</div></section>` : ""}
+
+  <button type="button" class="btn btn-line btn-wide" style="margin-top:16px" data-act="borrar">Borrar este depto</button>`;
+}
+
+$("det").addEventListener("click", async ev => {
+  const d = D[detId]; if(!d) return;
+  const a = ev.target.closest("[data-act]");
+  if(a){
+    const act = a.dataset.act;
+    if(act === "cerrar") closeDet();
+    else if(act === "editar") openForm(detId);
+    else if(act === "borrar"){
+      if(!confirm("¿Borrar este depto para todos? No se puede deshacer.")) return;
+      const id = detId; closeDet();
+      remove(R("deptos/" + id)).catch(toastFail); remove(R("fotos/" + id)).catch(() => {});
+      toast("Depto borrado");
+    }
+    return;
+  }
+  const e = ev.target.closest("[data-estado]");
+  if(e && e.dataset.estado !== d.estado){
+    update(R("deptos/" + detId), {estado: e.dataset.estado}).catch(toastFail);
+    mov(detId, "pasó a " + lab("estados", e.dataset.estado));
+    return;
+  }
+  const s = ev.target.closest("[data-st]");
+  if(s){
+    const n = Number(s.dataset.st), cur = (d.opin[me.key] || {}).st || 0, st = cur === n ? 0 : n;
+    update(R(`deptos/${detId}/opin/${me.key}`), {st}).catch(toastFail);
+    if(st) mov(detId, "puntuó " + "★".repeat(st));
+    return;
+  }
+  if(ev.target.closest("#addFoto")){ $("fotoFile").click(); return; }
+  const v = ev.target.closest("[data-ver]");
+  if(v){ fotoVista = v.dataset.ver; $("lightImg").src = v.querySelector("img").src; $("light").hidden = false; }
+});
+$("det").addEventListener("change", ev => {
+  if(ev.target.id === "miCom" && detId){
+    update(R(`deptos/${detId}/opin/${me.key}`), {com: ev.target.value.trim()}).then(() => toast("Comentario guardado")).catch(toastFail);
+  }
+});
+$("det").addEventListener("focusout", () => setTimeout(() => { if(detId && !$("det").contains(document.activeElement)) renderDet(); }, 0));
+
+/* Fotos: se achican en el celular y se guardan en la base */
+function shrink(file, max, q){
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL("image/jpeg", q));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("imagen")); };
+    img.src = url;
+  });
+}
+async function subirFotos(id, files){
+  let first = true;
+  for(const f of files){
+    try{
+      const big = await shrink(f, 1100, .72);
+      const k = push(R("fotos/" + id)).key;
+      await set(R(`fotos/${id}/${k}`), big);
+      (fotos[id] = fotos[id] || {})[k] = big;
+      if(first && D[id] && !D[id].thumb){ await update(R("deptos/" + id), {thumb: await shrink(f, 260, .7)}); }
+      first = false;
+    }catch(e){ console.error(e); toast("No se pudo subir una foto"); }
+  }
+}
+$("fotoFile").addEventListener("change", async ev => {
+  const files = [...ev.target.files]; ev.target.value = "";
+  if(!files.length || !detId) return;
+  toast("Subiendo fotos…");
+  await subirFotos(detId, files);
+  mov(detId, "agregó " + plural(files.length, "foto", "fotos"));
+  renderDet(); toast("Listo");
+});
+$("lightClose").addEventListener("click", () => { $("light").hidden = true; });
+$("lightDel").addEventListener("click", async () => {
+  if(!detId || !confirm("¿Borrar esta foto?")) return;
+  const id = detId, k = fotoVista;
+  $("light").hidden = true;
+  if(k === "link"){ await update(R("deptos/" + id), {fotoLink: ""}).catch(toastFail); }
+  else{
+    await remove(R(`fotos/${id}/${k}`)).catch(toastFail);
+    if(fotos[id]) delete fotos[id][k];
+    const resto = Object.values(fotos[id] || {});
+    if(D[id] && D[id].thumb){
+      // regenerar la miniatura desde la primera foto que quede
+      let thumb = "";
+      if(resto.length){ const blob = await (await fetch(resto[0])).blob(); thumb = await shrink(blob, 260, .7); }
+      await update(R("deptos/" + id), {thumb}).catch(toastFail);
+    }
+  }
+  renderDet(); toast("Foto borrada");
+});
+
+/* ---------- Formulario ---------- */
+function chipsHTML(g, sel, multi){
+  const list = opts(g).filter(o => !o.off || (multi ? sel.includes(o.id) : sel === o.id));
+  if(!list.length) return '<p class="hint">No hay opciones. Podés agregarlas en Ajustes.</p>';
+  return `<div class="chips">${list.map(o => `<button type="button" class="chip" data-g="${g}" data-v="${esc(o.id)}" aria-pressed="${multi ? sel.includes(o.id) : sel === o.id}">${esc(o.l)}</button>`).join("")}</div>`;
+}
+function detectPagina(link){
+  const l = norm(link);
+  if(l.includes("zonaprop")) return "zonaprop";
+  if(l.includes("argenprop")) return "argenprop";
+  return l ? "otro" : "";
+}
+function openForm(id){
+  const d = id ? normD(JSON.parse(JSON.stringify(D[id]))) : normD({estado: firstEstado()});
+  F = {id: id || push(R("deptos")).key, nuevo: !id, d, st: (d.opin[me.key] || {}).st || 0, com: (d.opin[me.key] || {}).com || "", pend: [], orig: id ? {estado: d.estado, dir: d.dir, barrio: d.barrio} : null};
+  $("formTitle").textContent = id ? "Editar depto" : "Nuevo depto";
+  renderForm();
+  $("formBody").scrollTop = 0;
+  $("formOv").classList.add("open"); $("formOv").setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
+}
+function closeForm(){
+  $("formOv").classList.remove("open"); $("formOv").setAttribute("aria-hidden","true");
+  F = null;
+  if(!detId) document.body.style.overflow = "";
+}
+function renderForm(){
+  const d = F.d;
+  const barrios = opts("barrios").filter(o => !o.off).map(o => `<option value="${esc(o.l)}">`).join("");
+  $("formBody").innerHTML = `
+  <div class="field"><label class="lbl" for="fLink" style="font-size:14.5px;color:var(--text)">Link del aviso</label>
+    <input class="txt" id="fLink" type="url" inputmode="url" value="${esc(d.link)}" placeholder="Pegá el link de Zonaprop, Argenprop…">
+    <p class="hint ok" id="fLinkHint">${d.link && d.pagina ? "Página: " + esc(lab("paginas", d.pagina)) : ""}</p>
+    <button type="button" class="btn btn-ghost" id="fTraer" style="min-height:38px;margin-top:8px;font-size:14px"${d.link ? "" : " hidden"}>Traer foto del aviso</button>
+  </div>
+  <div class="field"><h3>Fotos</h3>
+    <div class="photos">
+      ${d.fotoLink ? `<span class="ph mini"><img src="${esc(d.fotoLink)}" alt="Foto del aviso" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span class="src">Del aviso</span></span>` : ""}
+      ${F.pend.map((p,i) => `<span class="ph mini"><img src="${p.prev}" alt="Foto ${i+1}"></span>`).join("")}
+      <button type="button" class="ph mini add" id="fAddFoto"><svg aria-hidden="true"><use href="#i-plus"/></svg>Agregar</button>
+    </div>
+    <p class="hint">${F.nuevo ? "Desde la galería o una captura del aviso." : "Las fotos ya guardadas se ven y se borran desde el detalle."}</p>
+  </div>
+  <div class="field g2">
+    <div><label class="lbl" for="fBarrio">Barrio</label><input class="txt" id="fBarrio" list="dlBarrios" value="${esc(d.barrio)}" autocomplete="off"><datalist id="dlBarrios">${barrios}</datalist></div>
+    <div><label class="lbl" for="fM2">m²</label><input class="txt" id="fM2" inputmode="numeric" value="${d.m2 || ""}"></div>
+    <div class="span"><label class="lbl" for="fDir">Dirección</label><input class="txt" id="fDir" value="${esc(d.dir)}" placeholder="Calle y altura, o una esquina"></div>
+  </div>
+  <div class="field">
+    <div class="g2">
+      <div><label class="lbl" for="fAlq">Alquiler $</label><input class="txt" id="fAlq" inputmode="numeric" value="${d.alq ? fmt(d.alq) : ""}"></div>
+      <div><label class="lbl" for="fExp">Expensas $</label><input class="txt" id="fExp" inputmode="numeric" value="${d.exp ? fmt(d.exp) : ""}"></div>
+    </div>
+    <div class="tot" id="fTot"></div>
+  </div>
+  <div class="field"><h3>Quién publica</h3>${chipsHTML("publica", d.publica)}</div>
+  <div class="field"><h3>Página</h3>${chipsHTML("paginas", d.pagina)}</div>
+  <div class="field"><h3>Requisitos <small>podés marcar varios</small></h3>${chipsHTML("req", d.req, true)}
+    <label class="lbl" for="fReqTxt" style="margin-top:10px">Otros requisitos o el texto del aviso</label>
+    <textarea class="txt" id="fReqTxt">${esc(d.reqTxt)}</textarea></div>
+  <div class="field"><h3>Contacto</h3>
+    <div class="lbl">Le escribimos por</div>${chipsHTML("canales", d.canal)}
+    <label class="lbl" for="fContacto" style="margin-top:10px">Con quién hablamos</label><input class="txt" id="fContacto" value="${esc(d.contacto)}" placeholder="Martín, inmobiliaria X…">
+    <label class="lbl" for="fDijeron" style="margin-top:10px">Qué nos dijeron</label><textarea class="txt" id="fDijeron">${esc(d.dijeron)}</textarea>
+    <label class="lbl" for="fProximo" style="margin-top:10px">Próximo paso</label><input class="txt" id="fProximo" value="${esc(d.proximo)}" placeholder="Llamar el lunes, visita el jueves 18 h…">
+    <label class="lbl" for="fNota" style="margin-top:10px">Otras observaciones</label><textarea class="txt" id="fNota" style="min-height:56px">${esc(d.nota)}</textarea></div>
+  <div class="field"><h3>Mi opinión</h3>
+    <div class="stars">${[1,2,3,4,5].map(n => `<button type="button" class="${F.st >= n ? "on" : ""}" data-fst="${n}" aria-label="${n} ${n===1?"estrella":"estrellas"}">★</button>`).join("")}</div>
+    <label class="lbl" for="fCom" style="margin-top:10px">Comentario</label><textarea class="txt" id="fCom" style="min-height:56px" placeholder="Qué te gustó, qué no…">${esc(F.com)}</textarea></div>
+  <div class="field"><h3>Estado</h3>${chipsHTML("estados", d.estado)}</div>`;
+  updTot();
+}
+function updTot(){
+  if(!F) return;
+  const d = F.d, t = total(d), sh = shares()[me.key] || 0;
+  $("fTot").innerHTML = t ? `<span>Total <b>${money(t)}</b></span><span style="color:var(--text-2)">${[d.m2 ? money(t / d.m2) + "/m²" : "", "tu parte " + money(t * sh)].filter(Boolean).join(" · ")}</span>` : `<span style="color:var(--text-2)">Cargá alquiler y expensas para ver el total.</span>`;
+  $("fTot").hidden = false;
+}
+$("formBody").addEventListener("input", ev => {
+  if(!F) return;
+  const el = ev.target, d = F.d;
+  const map = {fBarrio:"barrio", fDir:"dir", fReqTxt:"reqTxt", fContacto:"contacto", fDijeron:"dijeron", fProximo:"proximo", fNota:"nota"};
+  if(map[el.id]) d[map[el.id]] = el.value;
+  else if(el.id === "fLink"){
+    d.link = el.value.trim();
+    const p = detectPagina(d.link);
+    if(p && opts("paginas").some(o => o.id === p)) d.pagina = p;
+    $("fLinkHint").textContent = d.link && d.pagina ? "Página: " + lab("paginas", d.pagina) : "";
+    $("fTraer").hidden = !d.link;
+    document.querySelectorAll('#formBody [data-g="paginas"]').forEach(b => b.setAttribute("aria-pressed", b.dataset.v === d.pagina));
+  }
+  else if(el.id === "fM2"){ d.m2 = num(el.value); updTot(); }
+  else if(el.id === "fAlq" || el.id === "fExp"){ d[el.id === "fAlq" ? "alq" : "exp"] = num(el.value); updTot(); }
+  else if(el.id === "fCom") F.com = el.value;
+});
+$("formBody").addEventListener("change", ev => {
+  const el = ev.target;
+  if(el.id === "fAlq" || el.id === "fExp") el.value = num(el.value) ? fmt(num(el.value)) : "";
+});
+$("formBody").addEventListener("click", async ev => {
+  if(!F) return;
+  const d = F.d;
+  const c = ev.target.closest("[data-g]");
+  if(c){
+    const g = c.dataset.g, v = c.dataset.v;
+    if(g === "req"){ const i = d.req.indexOf(v); i >= 0 ? d.req.splice(i,1) : d.req.push(v); c.setAttribute("aria-pressed", i < 0); return; }
+    const field = {publica:"publica", paginas:"pagina", canales:"canal", estados:"estado"}[g];
+    d[field] = d[field] === v && g !== "estados" ? "" : v;
+    document.querySelectorAll(`#formBody [data-g="${g}"]`).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === d[field]));
+    return;
+  }
+  const s = ev.target.closest("[data-fst]");
+  if(s){ const n = Number(s.dataset.fst); F.st = F.st === n ? 0 : n; document.querySelectorAll("#formBody [data-fst]").forEach(b => b.classList.toggle("on", F.st >= Number(b.dataset.fst))); return; }
+  if(ev.target.closest("#fAddFoto")){ $("formFotoFile").click(); return; }
+  if(ev.target.closest("#fTraer")) traerFoto();
+});
+/* Intenta traer la foto principal del aviso con un servicio gratuito (microlink.io).
+   Si la página no deja, se avisa y se puede subir una captura. */
+async function traerFoto(){
+  const d = F && F.d; if(!d || !d.link) return;
+  const b = $("fTraer"); b.disabled = true; b.textContent = "Buscando foto…";
+  try{
+    const r = await fetch("https://api.microlink.io/?url=" + encodeURIComponent(d.link));
+    const j = await r.json();
+    const img = j && j.data && (j.data.image && j.data.image.url);
+    if(img && F && F.d === d){ d.fotoLink = img; keepFormInputs(); renderForm(); toast("Foto encontrada"); }
+    else toast("Esa página no dejó traer la foto. Subí una captura.");
+  }catch(e){ toast("No se pudo traer la foto. Subí una captura."); }
+  if($("fTraer")){ $("fTraer").disabled = false; $("fTraer").textContent = "Traer foto del aviso"; }
+}
+function keepFormInputs(){ /* los valores ya están en F.d por el evento input */ }
+$("formFotoFile").addEventListener("change", async ev => {
+  const files = [...ev.target.files]; ev.target.value = "";
+  if(!F || !files.length) return;
+  for(const f of files){ try{ F.pend.push({file:f, prev: await shrink(f, 260, .7)}); }catch(e){ toast("No se pudo leer una foto"); } }
+  renderForm();
+});
+$("formSave").addEventListener("click", async () => {
+  if(!F) return;
+  const d = F.d;
+  d.barrio = d.barrio.trim(); d.dir = d.dir.trim();
+  if(!d.barrio && !d.dir && !d.link){ toast("Poné al menos el barrio, la dirección o el link"); return; }
+  const id = F.id, nuevo = F.nuevo, pend = F.pend, orig = F.orig;
+  const campos = {barrio:d.barrio, dir:d.dir, m2:d.m2, alq:d.alq, exp:d.exp, link:d.link, pagina:d.pagina, publica:d.publica, req:d.req, reqTxt:d.reqTxt.trim(),
+    estado:d.estado, canal:d.canal, contacto:d.contacto.trim(), dijeron:d.dijeron.trim(), proximo:d.proximo.trim(), nota:d.nota.trim(), fotoLink:d.fotoLink || ""};
+  const op = {st: F.st, com: F.com.trim()};
+  closeForm();
+  try{
+    if(nuevo){
+      await set(R("deptos/" + id), {...campos, opin: (op.st || op.com) ? {[me.key]: op} : {}, creadoPor: me.key, ts: Date.now()});
+      mov(id, "cargó el depto");
+    } else {
+      await update(R("deptos/" + id), campos);
+      await set(R(`deptos/${id}/opin/${me.key}`), op);
+      mov(id, orig && orig.estado !== d.estado ? "editó los datos y lo pasó a " + lab("estados", d.estado) : "editó los datos");
+    }
+    toast(nuevo ? "Depto guardado" : "Cambios guardados");
+  }catch(e){ toastFail(e); return; }
+  if(pend.length){ await subirFotos(id, pend.map(p => p.file)); if(detId === id) renderDet(); }
+  if(nuevo || !orig || orig.dir !== d.dir || orig.barrio !== d.barrio) geo(id, d);
+});
+$("formClose").addEventListener("click", closeForm);
+$("formOv").addEventListener("click", ev => { if(ev.target === $("formOv")) closeForm(); });
+
+/* ---------- Mapa (OpenStreetMap + Leaflet) ---------- */
+let mapa = null, capa = null, mapaListo = null;
+function loadScript(src){ return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+function cargarLeaflet(){
+  if(!mapaListo){
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"; document.head.appendChild(l);
+    mapaListo = loadScript("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js");
+  }
+  return mapaListo;
+}
+async function showMap(){
+  try{ await cargarLeaflet(); }catch(e){ toast("No se pudo cargar el mapa. Revisá la conexión."); return; }
+  if(!mapa){
+    mapa = L.map("map", {zoomControl:false}).setView([-34.595, -58.43], 12);
+    L.control.zoom({position:"bottomright"}).addTo(mapa);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: "© OpenStreetMap"}).addTo(mapa);
+    capa = L.layerGroup().addTo(mapa);
+    mapa.on("click", () => { $("mapCard").hidden = true; });
+  }
+  setTimeout(() => { mapa.invalidateSize(); drawMap(true); }, 50);
+}
+const corto = n => n >= 1e6 ? "$" + (n / 1e6).toLocaleString("es-AR", {maximumFractionDigits:2}) + "M" : "$" + Math.round(n / 1000) + "k";
+function drawMap(fit){
+  if(!mapa) return;
+  capa.clearLayers();
+  const list = visibles(), con = list.filter(([,d]) => d.lat && d.lon), sin = list.length - con.length;
+  const best = Math.max(0, ...list.map(([,d]) => avgStars(d)));
+  con.forEach(([id,d]) => {
+    const t = total(d), cls = d.estado === "descartado" ? "off" : (best && avgStars(d) === best ? "on" : "");
+    const mk = L.marker([d.lat, d.lon], {draggable: true, icon: L.divIcon({className:"pin", html:`<span class="${cls}">${t ? corto(t) : "?"}${cls === "on" ? " ★" : ""}</span>`, iconSize:[0,0]})});
+    mk.on("click", () => { $("mapCard").innerHTML = cardHTML(id, d); $("mapCard").hidden = false; });
+    mk.on("dragend", () => { const p = mk.getLatLng(); update(R("deptos/" + id), {lat:p.lat, lon:p.lng, geoAprox:false}).then(() => toast("Ubicación corregida")).catch(toastFail); });
+    capa.addLayer(mk);
+  });
+  $("mapNote").hidden = !sin;
+  $("mapNoteTxt").textContent = sin ? `${plural(sin, "depto sin ubicar", "deptos sin ubicar")}` : "";
+  if(fit && con.length) mapa.fitBounds(con.map(([,d]) => [d.lat, d.lon]), {padding:[60,60], maxZoom:15});
+}
+$("mapCard").addEventListener("click", ev => { const b = ev.target.closest("[data-open]"); if(b) openDet(b.dataset.open); });
+/* Busca la dirección en OpenStreetMap (Nominatim). Si no la encuentra, usa el centro del barrio. */
+async function geo(id, d){
+  d = d || D[id]; if(!d) return false;
+  const base = "Ciudad Autónoma de Buenos Aires, Argentina";
+  const qs = [];
+  if(d.dir) qs.push([`${d.dir.replace(/\s+y\s+/i, " & ")}, ${d.barrio ? d.barrio + ", " : ""}${base}`, false]);
+  if(d.barrio) qs.push([`${d.barrio}, ${base}`, true]);
+  for(const [q, aprox] of qs){
+    try{
+      const r = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ar&accept-language=es&q=" + encodeURIComponent(q));
+      const j = await r.json();
+      if(j && j[0]){ await update(R("deptos/" + id), {lat: Number(j[0].lat), lon: Number(j[0].lon), geoAprox: aprox}); return true; }
+    }catch(e){ console.error(e); }
+    await sleep(1100);
+  }
+  return false;
+}
+$("ubicarBtn").addEventListener("click", async () => {
+  const faltan = visibles().filter(([,d]) => !d.lat || !d.lon);
+  const b = $("ubicarBtn"); b.disabled = true;
+  let ok = 0;
+  for(const [id,d] of faltan){ b.textContent = `${ok + 1}/${faltan.length}…`; if(await geo(id, d)) ok++; await sleep(1100); }
+  b.disabled = false; b.textContent = "Ubicar";
+  toast(ok ? `Se ubicaron ${plural(ok,"depto","deptos")}` : "No se encontraron. Revisá barrio y dirección.");
+});
+
+/* ---------- Excel ---------- */
+async function cargarXLSX(){ if(!window.XLSX) await loadScript("https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"); }
+function matchOpt(g, txt){
+  const t = norm(txt); if(!t) return "";
+  const o = opts(g).find(x => norm(x.l) === t || t.includes(norm(x.l)) || norm(x.l).includes(t));
+  return o ? o.id : "";
+}
+$("impBtn").addEventListener("click", () => $("impFile").click());
+$("impFile").addEventListener("change", async ev => {
+  const f = ev.target.files[0]; ev.target.value = "";
+  if(!f) return;
+  try{ await cargarXLSX(); }catch(e){ toast("No se pudo cargar el lector de Excel"); return; }
+  let rows;
+  try{
+    const wb = XLSX.read(await f.arrayBuffer());
+    rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {header:1, defval:""});
+  }catch(e){ toast("No se pudo leer el archivo"); return; }
+  const hi = rows.findIndex(r => r.some(c => norm(c) === "barrio"));
+  if(hi < 0){ toast("No encontré la columna BARRIO"); return; }
+  const H = rows[hi].map(norm);
+  const col = (...names) => H.findIndex(h => names.some(n => h === n || h.startsWith(n)));
+  const c = {barrio:col("barrio"), dir:col("direccion"), alq:col("precio alquiler","alquiler"), exp:col("precio expensas","expensas"), m2:col("m2"),
+    prop:col("propretario","propietario"), req:col("requisitos"), pag:col("pagina"), link:col("link"), obs:col("observaciones"), opc:col("opciones"),
+    esc:col("le escribi"), dij:col("que me dijeron","que nos dijeron"), com:col("comentarios")};
+  const val = (r, i) => i >= 0 ? String(r[i] ?? "").trim() : "";
+  const existentes = new Set(Object.values(D).map(d => norm(d.dir)));
+  const nuevos = [];
+  rows.slice(hi + 1).forEach(r => {
+    const barrio = val(r, c.barrio), dir = val(r, c.dir);
+    if(!barrio && !dir) return;
+    if(dir && existentes.has(norm(dir))) return;
+    const reqTxt = val(r, c.req), rq = norm(reqTxt), req = [];
+    [["c2",/2 anos|dos anos/],["ipc",/ipc|inflacion/],["adel",/adelantado/],["dep",/deposito/],["ing",/ingresos|sueldo/],["gprop",/propietaria/],["cauc",/caucion|finaer|respaldar/]]
+      .forEach(([id,re]) => { if(re.test(rq) && opts("req").some(o => o.id === id)) req.push(id); });
+    const escribi = val(r, c.esc), com = val(r, c.com);
+    nuevos.push({
+      barrio, dir, alq: num(r[c.alq]), exp: num(r[c.exp]), m2: Number(r[c.m2]) || num(r[c.m2]),
+      publica: matchOpt("publica", val(r, c.prop)), pagina: matchOpt("paginas", val(r, c.pag)) || (val(r, c.link) ? detectPagina(val(r, c.link)) : ""),
+      link: val(r, c.link), req, reqTxt, canal: /wpp|whats/i.test(escribi) ? "wpp" : /mail/i.test(escribi) ? "mail" : /llam|tel/i.test(escribi) ? "tel" : "",
+      contacto: escribi, dijeron: val(r, c.dij), proximo: val(r, c.opc), nota: val(r, c.obs),
+      estado: escribi && opts("estados").some(o => o.id === "esperando") ? "esperando" : firstEstado(),
+      opin: com ? {[me.key]: {st:0, com}} : {}, creadoPor: me.key, ts: Date.now()
+    });
+  });
+  if(!nuevos.length){ toast("No hay deptos nuevos para importar"); return; }
+  if(!confirm(`Se van a importar ${plural(nuevos.length,"depto","deptos")}. ¿Seguir?`)) return;
+  for(const d of nuevos){
+    const id = push(R("deptos")).key;
+    await set(R("deptos/" + id), d).catch(toastFail);
+    mov(id, "lo importó del Excel");
+    geo(id, d); await sleep(1200);
+  }
+  toast(`Importados ${plural(nuevos.length,"depto","deptos")}`);
+});
+$("expBtn").addEventListener("click", async () => {
+  try{ await cargarXLSX(); }catch(e){ toast("No se pudo cargar el generador de Excel"); return; }
+  const ms = members();
+  const rows = Object.values(D).map(d => {
+    const r = {"Barrio":d.barrio, "Dirección":d.dir, "Alquiler":d.alq, "Expensas":d.exp, "Total":total(d), "m²":d.m2, "$/m²":Math.round(porM2(d)) || "",
+      "Estado":lab("estados", d.estado), "Publica":lab("publica", d.publica), "Página":lab("paginas", d.pagina), "Link":d.link,
+      "Requisitos":[...d.req.map(x => lab("req", x)), d.reqTxt].filter(Boolean).join(". "),
+      "Le escribimos por":[lab("canales", d.canal), d.contacto].filter(Boolean).join(" · "), "Qué nos dijeron":d.dijeron, "Próximo paso":d.proximo, "Observaciones":d.nota};
+    ms.forEach(m => { const o = d.opin[m.key] || {}; r["Puntaje " + mName(m)] = o.st || ""; r["Comentario " + mName(m)] = o.com || ""; });
+    return r;
+  });
+  const ws = XLSX.utils.json_to_sheet(rows), wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, "Deptos");
+  XLSX.writeFile(wb, "Casita.xlsx");
+});
+
+/* ---------- Eventos de la pantalla principal ---------- */
+$("lista").addEventListener("click", ev => { const b = ev.target.closest("[data-open]"); if(b) openDet(b.dataset.open); });
+$("fab").addEventListener("click", () => openForm(null));
+document.querySelectorAll(".seg [data-modo]").forEach(b => b.addEventListener("click", () => setModo(b.dataset.modo)));
+$("agrupar").addEventListener("click", ev => { const b = ev.target.closest("[data-ag]"); if(b){ ui.ag = b.dataset.ag; saveUi(); renderLista(); } });
+$("orden").addEventListener("change", ev => { ui.orden = ev.target.value; saveUi(); renderLista(); });
+$("toggleDesc").addEventListener("click", () => { ui.verDesc = !ui.verDesc; saveUi(); renderLista(); if(mapa && ui.modo === "mapa") drawMap(); });
+document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+document.addEventListener("keydown", ev => {
+  if(ev.key !== "Escape") return;
+  if(!$("light").hidden) $("light").hidden = true;
+  else if(F) closeForm();
+  else if(detId) closeDet();
+});
+
+/* Ajustes */
+$("miembros").addEventListener("change", ev => {
+  if(ev.target.dataset.nombre === undefined) return;
+  const n = ev.target.value.trim();
+  if(!n){ ev.target.value = (M[me.key] || {}).nombre || ""; return; }
+  update(R("miembros/" + me.key), {nombre: n}).then(() => toast("Nombre guardado")).catch(toastFail);
+});
+$("miembros").addEventListener("click", ev => {
+  const b = ev.target.closest("[data-sacar]"); if(!b) return;
+  const m = M[b.dataset.sacar];
+  if(!confirm(`¿Sacar a ${mName(m)} de la búsqueda? Ya no va a poder ver los deptos.`)) return;
+  remove(R("miembros/" + b.dataset.sacar)).then(() => toast("Listo")).catch(toastFail);
+});
+$("miembros").addEventListener("focusout", () => setTimeout(renderAjustes, 0));
+$("sumarBtn").addEventListener("click", () => {
+  const mail = $("nuevoMail").value.trim().toLowerCase();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){ toast("Revisá el mail"); return; }
+  const k = ek(mail);
+  if(M[k]){ toast("Ya está en la búsqueda"); return; }
+  const used = members().map(m => m.color);
+  set(R("miembros/" + k), {mail, nombre:"", ingreso:0, color: COLORS.find(c => !used.includes(c)) || COLORS[members().length % COLORS.length], ts: Date.now()})
+    .then(() => { $("nuevoMail").value = ""; toast("Listo. Ahora esa persona tiene que crear su cuenta con ese mail."); }).catch(toastFail);
+});
+$("divModo").addEventListener("click", ev => { const b = ev.target.closest("[data-div]"); if(b && C.division !== b.dataset.div){ C.division = b.dataset.div; saveCfg(); } });
+$("ingresos").addEventListener("change", ev => {
+  const k = ev.target.dataset.ing; if(!k) return;
+  const v = num(ev.target.value); ev.target.value = v ? fmt(v) : "";
+  update(R("miembros/" + k), {ingreso: v}).then(() => toast("Guardado")).catch(toastFail);
+});
+$("ingresos").addEventListener("focusout", () => setTimeout(() => { if(!$("ingresos").contains(document.activeElement)) renderAjustes(); }, 0));
+$("tope").addEventListener("change", ev => { C.tope = num(ev.target.value); ev.target.value = C.tope ? fmt(C.tope) : ""; saveCfg(); toast("Tope guardado"); });
+
+$("cfgEdit").addEventListener("toggle", ev => { const d = ev.target; if(!d.matches || !d.matches("details.cfg")) return; d.open ? openGroups.add(d.dataset.g) : openGroups.delete(d.dataset.g); }, true);
+$("cfgEdit").addEventListener("click", ev => {
+  const b = ev.target.closest("[data-act]"); if(!b) return;
+  const g = b.dataset.g, list = opts(g);
+  if(b.dataset.act === "add"){ addOpt(g); return; }
+  const o = list.find(x => x.id === b.dataset.id); if(!o) return;
+  if(b.dataset.act === "show"){ o.off = false; saveCfg(); return; }
+  if(isUsed(g, o.id)){
+    if(!confirm(`"${o.l}" ya se usó en algún depto. Se va a ocultar del formulario, pero los deptos viejos la siguen mostrando. ¿Seguir?`)) return;
+    o.off = true;
+  } else {
+    if(!confirm(`¿Sacar "${o.l}"?`)) return;
+    list.splice(list.indexOf(o), 1);
+  }
+  saveCfg(); toast("Opción sacada");
+});
+$("cfgEdit").addEventListener("change", ev => {
+  const inp = ev.target; if(!inp.dataset.id) return;
+  const o = opts(inp.dataset.g).find(x => x.id === inp.dataset.id); if(!o) return;
+  const l = inp.value.trim();
+  if(!l){ inp.value = o.l; toast("El nombre no puede quedar vacío"); return; }
+  if(l !== o.l){ o.l = l; saveCfg(); toast("Nombre cambiado"); }
+});
+$("cfgEdit").addEventListener("keydown", ev => {
+  if(ev.key !== "Enter") return;
+  const inp = ev.target;
+  if(inp.dataset.new){ ev.preventDefault(); addOpt(inp.dataset.new); }
+  else if(inp.dataset.id){ ev.preventDefault(); inp.blur(); }
+});
+$("cfgEdit").addEventListener("focusout", () => setTimeout(() => { if(!$("cfgEdit").contains(document.activeElement)) renderCfg(); }, 0));
+
+/* ---------- Sesión y sincronización ---------- */
+function cacheLocal(){ try{ if(me) localStorage.setItem(LS, JSON.stringify({key: me.key, M, C, D})); }catch(e){} }
+function screen(which){
+  ["scrBoot","scrLogin","scrNombre","scrNoMiembro"].forEach(s => $(s).hidden = s !== which);
+  $("scr").hidden = !which;
+  const inApp = !which;
+  $("app").hidden = !inApp; $("tabs").hidden = !inApp; $("fab").hidden = !inApp || ui.view !== "deptos";
+}
+function stop(){ unsubs.forEach(u => u()); unsubs = []; me = null; M = {}; D = {}; C = defCfg(); closeDet(); if(F) closeForm(); }
+
+async function entrar(user){
+  me = {uid: user.uid, mail: (user.email || "").toLowerCase(), key: ek(user.email)};
+  $("bootTxt").textContent = "Entrando…"; screen("scrBoot");
+  const cache = (() => { try{ return JSON.parse(localStorage.getItem(LS) || "null"); }catch(e){ return null; } })();
+  let ok = false;
+  try{ await get(R("miembros/" + me.key)); ok = true; }
+  catch(e){
+    if(/permission/i.test(String(e))){
+      // Sin permiso: o la búsqueda todavía no existe (te volvés la creadora) o no te sumaron.
+      try{ await set(R("miembros/" + me.key), {mail: me.mail, nombre:"", ingreso:0, color: COLORS[0], creador: true, ts: Date.now()}); ok = true; }
+      catch(e2){ $("nmTxt").textContent = `Tu mail (${me.mail}) no está en esta búsqueda. Pedile a quien la creó que te sume desde Ajustes y volvé a entrar.`; screen("scrNoMiembro"); return; }
+    } else if(cache && cache.key === me.key){ ok = true; }
+    else { $("bootTxt").textContent = "No hay conexión. Conectate a internet para entrar la primera vez."; return; }
+  }
+  if(cache && cache.key === me.key){ M = cache.M || {}; C = normCfg(cache.C); Object.entries(cache.D || {}).forEach(([k,d]) => D[k] = normD(d)); }
+  arrancar();
+}
+function arrancar(){
+  let primera = true;
+  if(M[me.key] && M[me.key].nombre){ primera = false; screen(null); setView("deptos"); setModo(ui.modo); renderAll(); }
+  const fail = err => { console.error(err); if(/permission/i.test(String(err))){ const mail = me.mail; stop(); $("nmTxt").textContent = `Tu mail (${mail}) ya no está en esta búsqueda.`; screen("scrNoMiembro"); } };
+  unsubs.push(onValue(ref(db, ".info/connected"), s => { online = !!s.val(); renderHeader(); }));
+  unsubs.push(onValue(R("miembros"), s => {
+    M = s.val() || {};
+    cacheLocal();
+    if(!M[me.key]) return;
+    if(!M[me.key].nombre){ screen("scrNombre"); $("nmIn").focus(); }
+    else if(primera){ primera = false; screen(null); setView("deptos"); setModo(ui.modo); }
+    renderAll();
+  }, fail));
+  unsubs.push(onValue(R("config"), s => {
+    const v = s.val();
+    if(v && v.json){ try{ C = normCfg(JSON.parse(v.json)); }catch(e){} }
+    cacheLocal(); renderAll();
+  }, fail));
+  unsubs.push(onValue(R("deptos"), s => {
+    const v = s.val() || {}; D = {};
+    Object.entries(v).forEach(([k,d]) => D[k] = normD(d));
+    cacheLocal(); renderAll();
+  }, fail));
+}
+
+$("scrNombre").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const n = $("nmIn").value.trim(); if(!n){ $("nmIn").focus(); return; }
+  update(R("miembros/" + me.key), {nombre: n}).catch(toastFail);
+});
+$("nmSalir").addEventListener("click", () => signOut(auth));
+
+let crear = false;
+const AUTH_ERR = {
+  "auth/invalid-credential":"El mail o la contraseña no coinciden.", "auth/wrong-password":"El mail o la contraseña no coinciden.", "auth/user-not-found":"El mail o la contraseña no coinciden.",
+  "auth/invalid-email":"Revisá el mail, parece que tiene un error.", "auth/missing-password":"Escribí una contraseña.",
+  "auth/email-already-in-use":"Ese mail ya tiene cuenta. Tocá Entrar.", "auth/weak-password":"La contraseña tiene que tener al menos 6 caracteres.",
+  "auth/too-many-requests":"Hubo demasiados intentos. Esperá unos minutos.", "auth/network-request-failed":"No hay conexión. Conectate a internet."
+};
+const lgMsg = t => { $("lgErr").textContent = t; $("lgErr").hidden = false; };
+$("lgModo").addEventListener("click", () => {
+  crear = !crear;
+  $("lgSub").textContent = crear ? "Creá tu cuenta con el mail que te sumaron a la búsqueda." : "Entrá con tu mail para ver la búsqueda.";
+  $("lgBtn").textContent = crear ? "Crear cuenta" : "Entrar";
+  $("lgModo").textContent = crear ? "Ya tengo cuenta: entrar" : "Es mi primera vez: crear cuenta";
+  $("lgPass").autocomplete = crear ? "new-password" : "current-password";
+  $("lgErr").hidden = true;
+});
+$("scrLogin").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const mail = $("lgMail").value.trim(), pass = $("lgPass").value;
+  $("lgErr").hidden = true;
+  if(!mail || !pass){ lgMsg("Completá el mail y la contraseña."); return; }
+  const b = $("lgBtn"), txt = b.textContent; b.disabled = true; b.textContent = crear ? "Creando…" : "Entrando…";
+  try{ crear ? await createUserWithEmailAndPassword(auth, mail, pass) : await signInWithEmailAndPassword(auth, mail, pass); $("lgPass").value = ""; }
+  catch(e){ lgMsg(AUTH_ERR[e.code] || "No se pudo. Probá de nuevo."); }
+  finally{ b.disabled = false; b.textContent = txt; }
+});
+$("lgReset").addEventListener("click", async () => {
+  const mail = $("lgMail").value.trim();
+  if(!mail){ lgMsg("Escribí tu mail arriba y tocá de nuevo."); return; }
+  try{ await sendPasswordResetEmail(auth, mail); lgMsg("Te mandamos un mail para cambiar la contraseña."); }
+  catch(e){ lgMsg(AUTH_ERR[e.code] || "No se pudo mandar el mail."); }
+});
+$("logoutBtn").addEventListener("click", async () => {
+  if(!confirm("¿Cerrar sesión en este celular?")) return;
+  try{ localStorage.removeItem(LS); }catch(e){}
+  await signOut(auth);
+});
+
+if(String(firebaseConfig.apiKey).startsWith("PEGAR")){
+  $("bootTxt").textContent = "Falta pegar la configuración de Firebase en el archivo (buscá PEGÁ ACÁ).";
+  screen("scrBoot");
+} else {
+  fb = initializeApp(firebaseConfig); auth = getAuth(fb); db = getDatabase(fb);
+  onAuthStateChanged(auth, user => {
+    if(user){ if(!me || me.uid !== user.uid){ stop(); entrar(user); } }
+    else { stop(); screen("scrLogin"); }
+  });
+}
+</script>
+</body>
+</html>
